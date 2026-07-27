@@ -1,0 +1,50 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}﻿
+@{
+}
+
+<form method="post">
+
+    Blood Group:
+
+    <select name="bloodGroup">
+
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+
+    </select>
+
+    <input type="submit" value="Search" />
+
+</form>
+
+@if (Model != null)
+{
+    <table class="table">
+
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>City</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.BloodGroup</td>
+                <td>@item.City</td>
+            </tr>
+        }
+
+    </table>
+}

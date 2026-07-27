@@ -1,0 +1,60 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h2>Donor List</h2>
+
+<p>
+    <a href="/Donor/Create">Add New Donor</a>
+    <a href="/Donor/Filter">Filter</a> |
+
+    <a href="/Donor/Recent">Recent</a> |
+
+    <a href="/Donor/DonationCount">Donation Count</a> |
+
+    <a href="/Donor/TotalBlood">Total Blood</a>
+</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>Contact</th>
+        <th>City</th>
+        <th>Last Donation</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.DonorId</td>
+
+            <td>@item.FullName</td>
+
+            <td>@item.BloodGroup</td>
+
+            <td>@item.ContactNo</td>
+
+            <td>@item.City</td>
+
+            <td>@item.LastDonationDate</td>
+
+            <td>
+
+                <a href="/Donor/Details/@item.DonorId">Details</a> |
+
+                <a href="/Donor/Edit/@item.DonorId">Edit</a> |
+
+                <a href="/Donor/Delete/@item.DonorId">Delete</a>
+
+            </td>
+
+        </tr>
+    }
+
+</table>

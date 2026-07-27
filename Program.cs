@@ -1,7 +1,14 @@
+using LabTask02.EF;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<BdmsContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DbConn")));
+
 
 var app = builder.Build();
 

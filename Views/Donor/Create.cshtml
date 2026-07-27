@@ -1,0 +1,35 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h2>Add Donor</h2>
+
+@Html.ValidationSummary()
+
+<form method="post">
+
+    
+    <input type="text" placeholder="Name" name="FullName" class="form-control" />
+    Blood Group <br />
+    <select name="BloodGroup" class="form-control">
+        <option value="">Select</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+    </select>
+    <input type="text" name="ContactNo" placeholder="Contact Number" class="form-control" />
+    <input type="text" name="City" placeholder="City" class="form-control" />
+    <input type="date" name="LastDonationDate" class="form-control" />
+    <input type="submit" value="Add" class="btn btn-primary" />
+
+</form>
+
+<br />
+
+<a href="/Donor">Back</a>
